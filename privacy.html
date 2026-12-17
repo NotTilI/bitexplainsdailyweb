@@ -12,31 +12,66 @@
     <div class="bar"><span>&gt;_ privacy.txt</span><span>[x]</span></div>
     <div class="body">
       <h1>Privacy Policy</h1>
-      <p>Last updated: November 16, 2026</p>
+      <p>Last updated: December 17, 2026</p>
 
       <h2>What this app is</h2>
       <p>"bitexplainsdaily" is a private tool used only by the owner of the YouTube channel
-         Bit Explains. It uploads videos that the channel owner created to the channel owner's
-         own YouTube channel. It is not offered to other users.</p>
+         Bit Explains. It manages the channel owner's own YouTube channel: it uploads and schedules
+         the owner's videos, adds captions, thumbnails and playlists, reads the channel's video
+         statistics, and reads and answers comments under the channel's own videos. It is not offered
+         to other users and has no public interface.</p>
 
-      <h2>What data the app uses</h2>
-      <p>The app uses Google OAuth with the single permission to upload videos
-         (<code>youtube.upload</code>). It only accesses the account of the channel owner who
-         signed in. It does not read, collect, store or share personal data of anyone else.</p>
+      <h2>Permissions (Google OAuth scopes)</h2>
+      <p>The channel owner signs in once with their own Google account and grants:</p>
+      <ul>
+        <li><code>youtube.upload</code>: upload and schedule the owner's videos.</li>
+        <li><code>youtube.force-ssl</code>: set thumbnails and captions, create playlists, read view,
+            like and comment counts, read comments under the channel's own videos, and post comments
+            and replies as the channel.</li>
+        <li><code>yt-analytics.readonly</code>: read watch time and audience retention of the
+            channel's own videos.</li>
+      </ul>
+      <p>The tool only accesses the channel of the owner who signed in.</p>
 
-      <h2>How access data is stored</h2>
-      <p>The access token is stored as an encrypted secret in the channel owner's private
-         GitHub repository and is used only to upload new videos.</p>
+      <h2>What data is processed</h2>
+      <ul>
+        <li><strong>Channel statistics</strong> (views, likes, comment counts, watch time, retention):
+            aggregated numbers per video. They contain no information about individual viewers.</li>
+        <li><strong>Viewer comments</strong> under the channel's own videos from the last 14 days that
+            the channel has not answered yet: the comment's ID, its text, its date and the video it belongs
+            to. Author names and channel IDs are <strong>not</strong> stored. Links and e-mail addresses in
+            the text are removed before it is stored.</li>
+        <li><strong>Replies</strong> the channel posted, with the ID of the comment they answer.</li>
+      </ul>
+      <p>No other personal data is collected. Nothing is used for advertising or profiling, and nothing is sold.</p>
+
+      <h2>Where data is stored and who processes it</h2>
+      <ul>
+        <li><strong>GitHub</strong>: the tool runs in GitHub Actions. Statistics, open comments and the record
+            of answered comments are stored in the owner's <strong>private</strong> GitHub repository. The
+            access token is stored there as an encrypted secret.</li>
+        <li><strong>Anthropic (Claude)</strong>: the AI assistant Claude writes the videos' scripts and short
+            replies to viewer comments. For this, it reads the stored comment text (without author names)
+            and the channel statistics. Each reply is posted by the channel under the comment it answers.</li>
+      </ul>
+      <p>Data is shared only with these service providers, and only to run the channel's own features.</p>
 
       <h2>Use of Google user data</h2>
-      <p>The use of information received from Google APIs adheres to the
+      <p>The use and transfer of information received from Google APIs adheres to the
          <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API
-         Services User Data Policy</a>, including the Limited Use requirements. No data is sold,
-         shared with third parties or used for advertising.</p>
+         Services User Data Policy</a>, including the Limited Use requirements.</p>
 
       <h2>Data retention and deletion</h2>
-      <p>The tool stores no personal data. The only stored credential is the owner's own access token,
-         which is deleted by removing it from the GitHub repository secrets or by revoking access.</p>
+      <ul>
+        <li>The list of open comments holds at most 20 comments, only from the last 14 days, and is
+            rewritten every few hours.</li>
+        <li>The record of answered or skipped comments is deleted after 60 days.</li>
+        <li>The statistics file only covers videos of the last 14 days and is rewritten every few hours.</li>
+        <li>The access token is deleted by removing it from the GitHub repository secrets or by revoking
+            access (below).</li>
+      </ul>
+      <p>A viewer who wants their comment text removed from the tool's files can delete the comment on
+         YouTube or ask through the channel; it is then removed within 60 days at the latest.</p>
 
       <h2>YouTube Terms and Google Privacy Policy</h2>
       <p>This tool uses YouTube API Services. By using it, you agree to the
